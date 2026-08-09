@@ -1,0 +1,9 @@
+{% extends "onlinecourse/base.html" %}
+{% block title %}Exam Result | OnlineCourse{% endblock %}
+{% block content %}
+{% if grade >= 70 %}<div class="alert alert-success shadow-sm"><h1 class="h3">Congratulations, {{ user.first_name }}!</h1><p class="mb-0">You passed the exam with a score of <strong>{{ grade }}%</strong> ({{ score }}/{{ possible_score }} points).</p></div>{% else %}<div class="alert alert-danger"><h1 class="h3">Keep trying</h1><p>You scored {{ grade }}%.</p></div>{% endif %}
+<h2 class="h4 mt-4">Exam Results</h2>
+{% for question in course.question_set.all %}<section class="card mb-3"><div class="card-header fw-bold">{{ question.content }}</div><ul class="list-group list-group-flush">
+{% for choice in question.choice_set.all %}<li class="list-group-item {% if choice.is_correct %}text-success{% elif choice.id in selected_ids %}text-danger{% endif %}">{% if choice.is_correct %}✓ Correct answer: {% elif choice.id in selected_ids %}✗ Selected answer: {% endif %}{{ choice.content }}</li>{% endfor %}
+</ul></section>{% endfor %}
+{% endblock %}
